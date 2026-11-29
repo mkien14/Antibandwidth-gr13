@@ -10,7 +10,6 @@ def solve_abp_gurobi(edges, V, workers=1):
     edges = list(edges)
     edge_set = {tuple(sorted((u - 1, v - 1))) for u, v in edges}
 
-    # Encoding: same linear formulation as CPLEX MIP.
     with gp.Env(empty=True) as env:
         env.setParam("OutputFlag", 0)
         env.start()
@@ -53,7 +52,6 @@ def solve_abp_gurobi(edges, V, workers=1):
                         raise ValueError("Solver returned an invalid labeling")
                     best_logged_k = value
 
-            # Solving
             model.optimize(incumbent_callback)
             solving_time = perf_counter() - start
             print(f"ABP SOLVING_TIME {solving_time}\nABP PHASE decoding {perf_counter()}", flush=True)

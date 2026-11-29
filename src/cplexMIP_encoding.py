@@ -10,7 +10,6 @@ def solve_abp_cplex_mip(edges, V, workers=1):
     edges = list(edges)
     edge_set = {tuple(sorted((u - 1, v - 1))) for u, v in edges}
 
-    # Encoding: permutation labels and pairwise ordering.
     model = Model(name="ABP")
     labels = model.integer_var_list(V, lb=1, ub=V, name="x")
     k = model.integer_var(lb=1, ub=V - 1, name="k")
@@ -49,7 +48,6 @@ def solve_abp_cplex_mip(edges, V, workers=1):
     start = perf_counter()
     print(f"ABP ENCODING_TIME {encoding_time}\nABP VARIABLES {variables}\nABP PHASE solving {start}", flush=True)
 
-    # Solving
     solution = model.solve(log_output=False)
     solving_time = perf_counter() - start
     print(f"ABP SOLVING_TIME {solving_time}\nABP PHASE decoding {perf_counter()}", flush=True)
@@ -60,7 +58,6 @@ def solve_abp_cplex_mip(edges, V, workers=1):
         max_k = round(solution.get_value(k))
         assignment = [round(solution.get_value(x)) for x in labels]
 
-    # Preserve non-time-limit failures instead of calling everything Timeout.
     details = model.solve_details
     raw_status = details.status
     if details.status_code in (101, 102):

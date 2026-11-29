@@ -1,9 +1,3 @@
-"""Count incremental distance clauses without allocating a SAT solver.
-
-This audit uses every threshold 2..k. It is not a runtime benchmark and
-does not reproduce model-dependent threshold jumps in find_max_k.
-The counts include submitted clauses, before any SAT solver simplification.
-"""
 import argparse
 import json
 from pathlib import Path
@@ -21,7 +15,6 @@ def audit(path, thresholds):
     edges = sorted({tuple(sorted(edge)) for edge in edges})
     if not thresholds or any(k < 2 or k > V for k in thresholds):
         raise ValueError("Thresholds must be in 2..V")
-    # SCAMO uses NSC for each row and column; pairwise remains unchanged.
     assignment_clauses = 2 * V * (4 * V - 4) if V > 1 else 2
     assignment_aux = 2 * V * (V - 1)
     pool = _CounterPool(V, edges, V * V + assignment_aux + 1)

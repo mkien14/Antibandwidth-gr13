@@ -21,7 +21,6 @@ def main():
 
     path = root / "data" / "hb" / args.instance
     V, edges = load_graph(path)
-    # Direct calls have no timeout; use benchmark/ for resource limits.
     result = find_max_k(edges, V)
 
     print("Instance:", args.instance)

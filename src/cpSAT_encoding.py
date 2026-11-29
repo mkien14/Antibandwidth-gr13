@@ -8,7 +8,6 @@ def solve_abp_cp_sat(edges, V, workers=1):
     print(f"ABP PHASE encoding {start}", flush=True)
     edges = list(edges)
 
-    # Encoding
     model = cp_model.CpModel()
     labels = [model.new_int_var(1, V, f"x_{i}") for i in range(V)]
     k = model.new_int_var(0, V - 1, "k")
@@ -32,7 +31,6 @@ def solve_abp_cp_sat(edges, V, workers=1):
             if not valid:
                 raise ValueError("Solver returned an invalid labeling")
 
-    # Solving
     solver = cp_model.CpSolver()
     solver.parameters.num_search_workers = workers
     solver.parameters.log_search_progress = False

@@ -9,7 +9,6 @@ def solve_abp_cplex_cp(edges, V, workers=1):
     print(f"ABP PHASE encoding {start}", flush=True)
     edges = list(edges)
 
-    # Encoding
 
     model = CpoModel()
 
@@ -43,7 +42,6 @@ def solve_abp_cplex_cp(edges, V, workers=1):
     start = perf_counter()
     print(f"ABP ENCODING_TIME {encoding_time}\nABP VARIABLES {V + 1}\nABP PHASE solving {start}", flush=True)
 
-    # Solving
 
     solution = model.solve(
         Workers=workers,
