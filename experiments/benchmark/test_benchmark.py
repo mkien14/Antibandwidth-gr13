@@ -1,4 +1,3 @@
-"""Tests use fake workers only; no optimization solver is run."""
 import csv
 import io
 from contextlib import redirect_stdout
@@ -86,7 +85,7 @@ class BenchmarkTests(unittest.TestCase):
         pid, process = stopped[0]
         self.assertFalse(runner.psutil.pid_exists(pid))
         with self.assertRaises(ValueError):
-            process.is_alive()  # The multiprocessing handle was closed as well.
+            process.is_alive()
 
 
     def test_timeout_also_stops_native_child(self):
@@ -134,7 +133,7 @@ class ResumeTests(unittest.TestCase):
         data = self.root / "data" / "hb"
         data.mkdir(parents=True)
         for name in ("first.rnd", "second.rnd"):
-            (data / name).touch()  # run_one is mocked, so no graph is loaded.
+            (data / name).touch()
         self.output = self.root / "results.csv"
         self.response = dict(best_k=9, status="Optimal", time_s=1, memory_mb=32)
         self.enterContext(patch.object(runner, "ROOT", self.root))

@@ -1,4 +1,3 @@
-"""Check notebook structure, source selection, and truncated SAT logs offline."""
 import ast
 from contextlib import redirect_stdout
 import hashlib

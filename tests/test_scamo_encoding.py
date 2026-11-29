@@ -66,7 +66,6 @@ class ScamoEncodingTests(unittest.TestCase):
                     self.assertEqual(actual, result["max_k"])
 
     def test_distance_encoding_matches_each_threshold(self):
-        # A fresh encoding must be correct even without earlier thresholds.
         V = 9
         for width in range(1, V + 1):
             with self.subTest(width=width):
@@ -88,7 +87,6 @@ class ScamoEncodingTests(unittest.TestCase):
                         self.assertEqual(is_sat, expected, (width, a, b))
 
     def test_incremental_thresholds_match_label_distance(self):
-        # Cover full/partial SCL blocks and adjacent-block windows.
         for V in (2, 5, 8, 9, 16, 17):
             with Solver(name="g3") as solver:
                 _add_assignment_constraints(solver, V)
@@ -141,8 +139,6 @@ class ScamoEncodingTests(unittest.TestCase):
                     self.assertEqual(is_sat, abs(a - b) >= k, (k, a, b))
 
     def test_every_permutation_after_skipping_thresholds(self):
-        # Fix all labels so an incorrect constraint cannot be hidden by a
-        # different placement of a third vertex. Include isolated vertices.
         V = 6
         cases = [
             [(1, 2), (2, 3), (3, 4)],
@@ -183,7 +179,6 @@ class ScamoEncodingTests(unittest.TestCase):
                 saved_ids = pool.interval_ids.copy()
                 saved_literals = {interval: pool.literal_base(register)
                                   for interval, register in saved_ids.items()}
-                # Only the two edge endpoints need auxiliary counters.
                 self.assertEqual(pool.vertices, [1, 16])
                 self.assertEqual(next_var - V * V - 1, 2 * len(pool.definitions))
 

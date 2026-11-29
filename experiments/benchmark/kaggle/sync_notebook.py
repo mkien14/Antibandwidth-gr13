@@ -1,5 +1,3 @@
-"""Validate the canonical notebook or export its cells for local copying."""
-
 import argparse
 import hashlib
 import json
@@ -10,7 +8,6 @@ NOTEBOOK = HERE / "abp_kaggle.ipynb"
 
 
 def read_cells(path=NOTEBOOK):
-    """Read notebook cells, checking that each Python cell is syntactically valid."""
     cells = json.loads(path.read_text(encoding="utf-8"))["cells"]
     for index, cell in enumerate(cells, 1):
         if cell["cell_type"] == "code":

@@ -53,7 +53,6 @@ def _add_distance_constraints(solver, edges, V, k):
 
 
 def find_max_k(edges, V):
-    """Print intermediate results; benchmark controls total time and memory."""
     total_start = perf_counter()
     edges = list(edges)
     if V < 1 or any(not (1 <= u <= V and 1 <= v <= V) or u == v for u, v in edges):
