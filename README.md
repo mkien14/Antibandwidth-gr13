@@ -8,9 +8,7 @@ Nghiên cứu bài toán Antibandwidth (ABP) với ba mã hóa SAT incremental v
 | `data/hb/` | 24 đồ thị Harwell–Boeing dùng trong benchmark. |
 | `experiments/benchmark/` | Runner, kiểm tra, audit SCAMO, notebook Kaggle và trực quan hóa. |
 | `experiments/results/kaggle/` | Kết quả, checkpoint và metadata thực nghiệm. |
-| `report/` | Nguồn LaTeX và PDF báo cáo cục bộ; hiện bị Git bỏ qua. |
 | `tests/` | Kiểm tra các phương pháp. |
-| `docs/` | Ghi chú bàn giao cục bộ; Git bỏ qua thư mục này. |
 
 ## Kết quả dùng trong báo cáo
 
@@ -24,4 +22,3 @@ Sử dụng [`experiments/results/kaggle/report_scl_nsc/results.csv`](experiment
 - `experiments/benchmark/sat_vs_ilp_cp.csv` và `experiments/benchmark/logs/` là output của runner cục bộ, không phải CSV tổng hợp dùng cho báo cáo.
 - CPLEX và Gurobi cần runtime và giấy phép phù hợp. Không đưa giấy phép, secret hay log nhạy cảm vào Git.
 
-Trong workspace có thể xem `docs/CODEX_HANDOFF.md` để biết ngữ cảnh và các quyết định đã thống nhất; thư mục này được Git bỏ qua.
