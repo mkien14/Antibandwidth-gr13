@@ -1,0 +1,11 @@
+ABP PHASE encoding 14765.395919919
+ABP ENCODING_TIME 0.29576533300132724
+ABP VARIABLES 1771
+ABP PHASE solving 14765.691685933
+ABP SAT k=1 valid=True
+ABP SAT k=2 valid=True
+ABP SAT k=3 valid=True
+ABP SAT k=4 valid=True
+ABP SAT k=5 valid=True
+ABP SAT k=6 valid=True
+ABP SAT k=7 valid=True

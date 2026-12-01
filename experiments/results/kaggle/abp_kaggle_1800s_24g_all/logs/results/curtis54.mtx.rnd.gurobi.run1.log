@@ -1,0 +1,23 @@
+ABP PHASE encoding 2179.957278875
+ABP ENCODING_TIME 0.32292850199974055
+ABP VARIABLES 1486
+ABP PHASE solving 2180.280208539
+ABP SAT k=1 valid=True
+ABP SAT k=2 valid=True
+ABP SAT k=3 valid=True
+ABP SAT k=4 valid=True
+ABP SAT k=5 valid=True
+ABP SAT k=6 valid=True
+ABP SAT k=7 valid=True
+ABP SAT k=8 valid=True
+ABP SAT k=9 valid=True
+ABP SAT k=10 valid=True
+ABP SAT k=11 valid=True
+ABP SAT k=12 valid=True
+ABP SAT k=13 valid=True
+ABP SOLVING_TIME 573.3967774150001
+ABP PHASE decoding 2753.676995541
+ABP SAT k=13 valid=True
+ABP PHASE done 2753.692679709
+ABP SAT k=13 valid=True
+ABP STATUS Optimal
