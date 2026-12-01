@@ -1,0 +1,19 @@
+ABP PHASE encoding 9624.720589709
+ABP ENCODING_TIME 0.005112904998895829
+ABP VARIABLES 225
+ABP PHASE solving 9624.72570382
+ABP SAT k=1 valid=True
+ABP SAT k=2 valid=True
+ABP SAT k=3 valid=True
+ABP SAT k=4 valid=True
+ABP SAT k=5 valid=True
+ABP SAT k=6 valid=True
+ABP SAT k=7 valid=True
+ABP SAT k=8 valid=True
+ABP SAT k=9 valid=True
+ABP SOLVING_TIME 6.276552818999335
+ABP PHASE decoding 9631.002270768
+ABP SAT k=9 valid=True
+ABP PHASE done 9631.002561004
+ABP SAT k=9 valid=True
+ABP STATUS Optimal

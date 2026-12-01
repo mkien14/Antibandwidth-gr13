@@ -1,0 +1,42 @@
+[
+  {
+    "source": "checkpoint-batch0.zip",
+    "sha256": "8e0f54976615e93cda25b5ada9330da9851d8242343633ee5df5bb3f3b1e9a00",
+    "rows": 21
+  },
+  {
+    "source": "checkpoint-batch1.zip",
+    "sha256": "d54e5307e4aced0a46298d5b0dc9a2b00317670416f4def9263abd9516078df3",
+    "rows": 21
+  },
+  {
+    "source": "checkpoint-batch2.zip",
+    "sha256": "cc7209a33fec1fade380a5a39688a5c99d6616c41b759ee19d05dd707e2d2718",
+    "rows": 21
+  },
+  {
+    "source": "checkpoint-batch3.zip",
+    "sha256": "57f23946190b2a2e56d84408411a0774ab18df49ab6d1f71fdf1164dccac9290",
+    "rows": 21
+  },
+  {
+    "source": "checkpoint-batch4.zip",
+    "sha256": "e283248cfd1fa303890d0c06640fa80ef666dd7c185ac8003c6d8982e9b4be32",
+    "rows": 21
+  },
+  {
+    "source": "checkpoint-batch5.zip",
+    "sha256": "26269ddd8d3951f57067aef616fafa03bc412b0e9a825b7521d3c5ea1a896a03",
+    "rows": 21
+  },
+  {
+    "source": "checkpoint-batch6.zip",
+    "sha256": "a9046ef958a67fec56c9feaee1d3ac52ece11e82478377c99a10b7beffa608c0",
+    "rows": 21
+  },
+  {
+    "source": "checkpoint-batch7.zip",
+    "sha256": "1928f9fc6595ff4a8d0a95e4d180f2cf89b3009f3bf18bed4fa4b0505543c6af",
+    "rows": 21
+  }
+]

@@ -8,7 +8,10 @@ import pandas as pd
 import cnsplots as cns
 
 ROOT = Path(__file__).resolve().parents[3]
-CSV = ROOT / "experiments/results/kaggle/report_scl_nsc/results.csv"
+CSV = ROOT / "experiments/results/kaggle/abp_kaggle_1800s_24g_all/results.csv"
+STATUSES = ["Optimal", "Timeout", "MemoryLimit"]
+STATUS_COLORS = {"Optimal": "#0072B2", "Timeout": "#D8DDE2", "MemoryLimit": "#8A8F96"}
+STATUS_TEXT = {"Optimal": "white", "Timeout": "#222222", "MemoryLimit": "white"}
 FIGURES = ROOT / "report/figures"
 METHODS = ["order", "cplex_cp", "cplex_mip", "gurobi", "cp_sat"]
 LABELS = {"order": "SAT Order", "cplex_cp": "CPLEX CP", "cplex_mip": "CPLEX MIP",
@@ -24,33 +27,36 @@ def save(fig, name):
 
 
 def main():
-    df = pd.read_csv(CSV)
+    df = pd.read_csv(CSV, encoding="utf-8-sig")
     df = df[df.method.isin(METHODS)].copy()
     if len(df) != 120 or df.instance.nunique() != 24 or set(df.run) != {1}:
         raise ValueError("Expected 24 instances and one run for each of five methods")
-    if df.duplicated(["instance", "method", "run"]).any() or set(df.status) != {"Optimal", "Timeout"}:
+    if df.duplicated(["instance", "method", "run"]).any() or set(df.status) - set(STATUSES):
         raise ValueError("Unexpected duplicate or status in the results")
     FIGURES.mkdir(parents=True, exist_ok=True)
     cns.setup_matplotlib()
-    plt.rcParams["font.family"] = "DejaVu Sans"
+    plt.rcParams.update({"font.family": "STIXGeneral", "mathtext.fontset": "stix"})
     names = [LABELS[m] for m in METHODS]
-    counts = pd.crosstab(df.method, df.status).reindex(index=METHODS, columns=["Optimal", "Timeout"], fill_value=0)
+    shown = [s for s in STATUSES if (df.status == s).any()]
+    counts = pd.crosstab(df.method, df.status).reindex(index=METHODS, columns=shown, fill_value=0)
 
     fig, ax = plt.subplots(figsize=(6.6, 3.2))
     y = np.arange(len(METHODS))
-    ax.barh(y, counts["Optimal"], color="#0072B2", label="Optimal")
-    ax.barh(y, counts["Timeout"], left=counts["Optimal"], color="#D8DDE2", label="Timeout")
-    for i, method in enumerate(METHODS):
-        for value, left, color in [(counts.loc[method, "Optimal"], 0, "white"),
-                                   (counts.loc[method, "Timeout"], counts.loc[method, "Optimal"], "#222222")]:
+    left = np.zeros(len(METHODS))
+    for status in shown:
+        ax.barh(y, counts[status], left=left, color=STATUS_COLORS[status],
+                label="Memory limit" if status == "MemoryLimit" else status)
+        for i, value in enumerate(counts[status]):
             if value:
-                ax.text(left + value / 2, i, str(value), ha="center", va="center", color=color, fontsize=9)
+                ax.text(left[i] + value / 2, i, str(value), ha="center", va="center",
+                        color=STATUS_TEXT[status], fontsize=9)
+        left += counts[status].to_numpy()
     ax.set_yticks(y, names)
     ax.invert_yaxis()
     ax.set_xlim(0, 24)
     ax.set_xticks([0, 6, 12, 18, 24])
     ax.set_xlabel("Number of instances")
-    ax.legend(loc="upper center", bbox_to_anchor=(.5, 1.16), ncol=2, frameon=False)
+    ax.legend(loc="upper center", bbox_to_anchor=(.5, 1.16), ncol=len(shown), frameon=False)
     fig.subplots_adjust(left=.20, right=.98, top=.83, bottom=.20)
     save(fig, "optimal_timeout_comparison")
 
@@ -63,7 +69,7 @@ def main():
     ax.set_yscale("log")
     ax.set_xlabel("Number of instances proved optimal")
     ax.set_ylabel("Runtime (seconds, log scale)")
-    ax.set_xticks(range(1, 10))
+    ax.set_xticks(range(1, int(counts["Optimal"].max()) + 1))
     ax.grid(axis="y", color="#dddddd", linewidth=.6)
     ax.legend(loc="lower right", frameon=False, fontsize=8)
     fig.subplots_adjust(left=.17, right=.97, top=.96, bottom=.18)

@@ -1,7 +1,6 @@
 import math
 import re
 import sys
-import zipfile
 from pathlib import Path
 
 import matplotlib
@@ -26,10 +25,9 @@ from scamo_encoding import (
     _build_scamo_blocks, _new_window_pairs,
 )
 
-RESULTS = ROOT / "experiments/results/kaggle"
-CSV = RESULTS / "report_scl_nsc/results.csv"
-V3_DIAGNOSTICS = RESULTS / "abp_kaggle_300s_24g_scamo_v3/sat-diagnostics.csv"
-SCAMO_ZIP = RESULTS / "report_scl_nsc/checkpoint-abp_kaggle_300s_24g_scl_nsc_refactor.zip"
+RESULTS = ROOT / "experiments/results/kaggle/abp_kaggle_1800s_24g_all"
+CSV = RESULTS / "results.csv"
+LOGS = RESULTS / "logs/results"
 FIGURES = ROOT / "report/figures"
 TABLE = ROOT / "report/sections/encoding_size_table.tex"
 DATA = ROOT / "experiments/benchmark/visualize/encoding_size.csv"
@@ -68,29 +66,18 @@ def inspect_sat_log(lines):
 
 
 def load_time_breakdown(results):
-    v3 = pd.read_csv(V3_DIAGNOSTICS, encoding="utf-8-sig")
-    v3 = v3[v3.method.isin(["pairwise", "order"])]
     rows = []
-    for row in v3.itertuples():
-        rows.append(dict(instance=row.instance, method=row.method,
-                         encoding_s=row.encoding_reported_s or 0.0,
-                         solving_s=row.solving_reported_s or 0.0,
-                         time_s=row.time_s, variables=row.variables,
-                         log_k=row.last_valid_k))
-    with zipfile.ZipFile(SCAMO_ZIP) as archive:
-        for name in archive.namelist():
-            match = re.search(r"logs/results/(.+)\.scamo\.run1\.log$", name)
-            if not match:
-                continue
-            text = archive.read(name).decode("utf-8", errors="replace")
-            info = inspect_sat_log(text.splitlines(keepends=True))
-            instance = match[1]
-            time_s = results.loc[(instance, "scamo"), "time_s"]
-            rows.append(dict(instance=instance, method="scamo",
-                             encoding_s=info["encoding_reported_s"] or 0.0,
-                             solving_s=info["solving_reported_s"] or 0.0,
-                             time_s=time_s, variables=info["variables"],
-                             log_k=info["last_valid_k"]))
+    for instance, method in results.index:
+        if method not in METHODS:
+            continue
+        log = LOGS / f"{instance}.{method}.run1.log"
+        with open(log, encoding="utf-8", errors="replace") as stream:
+            info = inspect_sat_log(stream)
+        rows.append(dict(instance=instance, method=method,
+                         encoding_s=info["encoding_reported_s"] or 0.0,
+                         solving_s=info["solving_reported_s"] or 0.0,
+                         time_s=results.loc[(instance, method), "time_s"],
+                         variables=info["variables"], log_k=info["last_valid_k"]))
     times = pd.DataFrame(rows).set_index(["instance", "method"]).sort_index()
     if len(times) != 72:
         raise ValueError(f"Expected 72 SAT runs with logs, found {len(times)}")
@@ -278,7 +265,7 @@ def write_table(sizes):
 
 
 def main():
-    results = pd.read_csv(CSV).set_index(["instance", "method"]).sort_index()
+    results = pd.read_csv(CSV, encoding="utf-8-sig").set_index(["instance", "method"]).sort_index()
     check_formulas()
     times = load_time_breakdown(results)
     sizes = load_sizes(results)
@@ -292,7 +279,7 @@ def main():
 
     FIGURES.mkdir(parents=True, exist_ok=True)
     cns.setup_matplotlib()
-    plt.rcParams["font.family"] = "DejaVu Sans"
+    plt.rcParams.update({"font.family": "STIXGeneral", "mathtext.fontset": "stix"})
     plot_time_share(times)
     plot_sizes(sizes)
     write_table(sizes)

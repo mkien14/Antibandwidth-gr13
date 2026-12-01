@@ -10,10 +10,10 @@ Nghiên cứu bài toán Antibandwidth (ABP) với ba mã hóa SAT incremental v
 | `experiments/results/kaggle/` | Kết quả, checkpoint và metadata thực nghiệm. |
 | `tests/` | Kiểm tra các phương pháp. |
 
-## Kết quả dùng trong báo cáo
+## Kết quả thực nghiệm
 
-Sử dụng [`experiments/results/kaggle/report_scl_nsc/results.csv`](experiments/results/kaggle/report_scl_nsc/results.csv)
-để phân tích 24 đồ thị và bảy phương pháp. Bộ này ghép 24 hàng SCAMO SCL/NSC mới với 144 hàng của sáu phương pháp từ thí nghiệm trước. Nguồn, giới hạn và checksum được ghi trong [README bộ kết quả](experiments/results/kaggle/report_scl_nsc/README.md). Một `best_k` ở trạng thái `Timeout` là nghiệm tốt nhất được ghi nhận, không phải giá trị tối ưu đã chứng minh.
+[`experiments/results/kaggle/abp_kaggle_1800s_24g_all/results.csv`](experiments/results/kaggle/abp_kaggle_1800s_24g_all/results.csv)
+chứa kết quả của bảy phương pháp trên 24 đồ thị, mỗi lượt tối đa 1800 giây và 24 GiB. Nguồn, cấu hình và checksum được ghi trong [README thực nghiệm](experiments/README.md). Một `best_k` ở trạng thái `Timeout` là nghiệm tốt nhất được ghi nhận, không phải giá trị tối ưu đã chứng minh.
 
 ## Thực nghiệm và hình vẽ
 

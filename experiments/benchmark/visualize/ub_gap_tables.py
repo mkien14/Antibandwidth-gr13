@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "src"))
 from graph_io import load_graph
 
-CSV = ROOT / "experiments/results/kaggle/report_scl_nsc/results.csv"
+CSV = ROOT / "experiments/results/kaggle/abp_kaggle_1800s_24g_all/results.csv"
 BOUNDS = ROOT / "experiments/benchmark/visualize/hb_bounds.csv"
 DATASET_TABLE = ROOT / "report/sections/dataset_table.tex"
 GAP_TABLE = ROOT / "report/sections/ub_gap_table.tex"
@@ -23,7 +23,7 @@ def tex(name):
 
 def load():
     bounds = pd.read_csv(BOUNDS).set_index("instance")
-    results = pd.read_csv(CSV)
+    results = pd.read_csv(CSV, encoding="utf-8-sig")
     if len(results) != 168 or set(results.method) != set(METHODS):
         raise ValueError("Expected 24 instances and seven methods")
     for instance, row in bounds.iterrows():

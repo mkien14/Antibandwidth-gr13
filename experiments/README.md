@@ -1,13 +1,22 @@
 # Dữ liệu thực nghiệm
 
-- `results/kaggle/abp_kaggle_300s_24g_scamo_v3/`: kết quả và checkpoint của thí nghiệm v3; giữ để truy vết dữ liệu gốc của các phương pháp đối chứng.
-- `results/kaggle/report_scl_nsc/`: bộ kết quả ghép để phân tích trong báo cáo, kết quả SCAMO mới, checkpoint và metadata nguồn. Xem README trong thư mục đó để phân biệt tập phân tích với thí nghiệm có thể tiếp tục chạy.
+- `results/kaggle/abp_kaggle_1800s_24g_all/`: thí nghiệm 1800 giây, 24 GiB với cả bảy phương pháp trên 24 đồ thị (168 lượt). Kết quả được ghép từ 8 đợt chạy song song trên Kaggle bằng `benchmark/kaggle/merge_checkpoints.py`; `merge-sources.json` ghi tên, SHA-256 và số dòng của từng checkpoint, `SHA256SUMS.txt` dùng để kiểm tra các file.
 - `benchmark/`: runner, notebook Kaggle, công cụ kiểm tra và trực quan hóa; xem README trong thư mục đó.
-
-Các kết quả từ phiên khác nhau cần được nhận diện bằng metadata, giới hạn chạy, phiên bản mã nguồn và nguồn dữ liệu; không tự coi là một thí nghiệm duy nhất.
 
 ## Mã nguồn đã chạy
 
-- Kết quả SCAMO trong `report_scl_nsc` lấy từ lần chạy lại `abp_kaggle_300s_24g_scl_nsc_refactor` (chỉ SCAMO, một đợt 24 đồ thị), vì kết quả SCAMO của lần chạy `abp_kaggle_300s_24g_all_scl_nsc` bị mất.
-- Gói `benchmark/kaggle/abp_kaggle_source.zip` ở commit `f11315c` cho đúng `source_sha256` của thí nghiệm v3 (`2e2c6e46…`); gói ở commit `320c0c0`, giữ nguyên tới hiện tại, cho đúng `source_sha256` của SCAMO SCL/NSC (`b3b183be…`). Mã trong `src/`, `data/hb/` và runner ở hai commit này giống mã đã chạy, chỉ khác ký tự xuống dòng.
-- Sau đó, comment và docstring đã được bỏ khỏi các file Python, trừ `src/scamo_encoding.py`; logic không đổi nhưng mã băm tính từ repo không còn khớp `experiment.json`. Để tái lập, dùng `abp_kaggle_source.zip` hoặc checkout commit `320c0c0`.
+Thí nghiệm chạy ngày 30/11/2026 bằng gói `benchmark/kaggle/abp_kaggle_source.zip`, nên `source_sha256` trong `experiment.json` là `b3b183be…`. Cả 8 đợt đọc cùng một dataset nguồn trên Kaggle, ghi cùng Python 3.13.18 và cùng phiên bản thư viện.
+
+## Tóm tắt
+
+| Phương pháp | Optimal | Timeout | MemoryLimit |
+|---|---|---|---|
+| Pairwise | 9 | 10 | 5 |
+| Order | 11 | 12 | 1 |
+| SCAMO | 9 | 14 | 1 |
+| CPLEX CP | 9 | 15 | 0 |
+| CPLEX MIP | 1 | 23 | 0 |
+| Gurobi | 5 | 19 | 0 |
+| CP-SAT | 8 | 16 | 0 |
+
+Không có lượt `Error`. `best_k` trong CSV khớp giá trị `ABP SAT k=... valid=True` lớn nhất trong log của cả 168 lượt. `best_k` trên lượt `Timeout` hoặc `MemoryLimit` là cận dưới khả thi, không phải tối ưu đã chứng minh; mỗi cặp chỉ chạy một lần nên không đánh giá được độ dao động.
