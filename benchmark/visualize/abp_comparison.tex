@@ -1,0 +1,39 @@
+\begin{strip}
+\centering
+\captionof{table}{Comparison of SAT, ILP, and CP approaches on ABP instances.}
+\label{tab:abp-comparison}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrrrrrrrrrrrr}
+\toprule
+\multirow{2}{*}{Instance} & \multicolumn{3}{c}{SAT (Order)} & \multicolumn{3}{c}{CPLEX CP} & \multicolumn{3}{c}{CPLEX MIP} & \multicolumn{3}{c}{Gurobi} & \multicolumn{3}{c}{OR-Tools CP-SAT} \\
+\cmidrule(lr){2-4} \cmidrule(lr){5-7} \cmidrule(lr){8-10} \cmidrule(lr){11-13} \cmidrule(lr){14-16}
+ & Obj-k & Time(s) & MB & Obj-k & Time(s) & MB & Obj-k & Time(s) & MB & Obj-k & Time(s) & MB & Obj-k & Time(s) & MB \\
+\midrule
+494\_bus & 211 & TO & 7214.7 & \textbf{225} & TO & 253.1 & 1 & TO & 1476.2 & 3 & TO & 961.9 & 183 & TO & 328.6 \\
+662\_bus & \textbf{220} & 922.14 & 16159.2 & \textbf{220} & \underline{75.09} & 289.6 & 1 & TO & 2096.9 & - & TO & 1691.8 & 210 & TO & 460.1 \\
+685\_bus & \textbf{136} & \underline{745.37} & 16611.0 & \textbf{136} & TO & 312.2 & 1 & TO & 2075.9 & - & TO & 1767.3 & 129 & TO & 350.5 \\
+ash85 & \textbf{21} & TO & 277.7 & \textbf{21} & TO & 154.7 & 13 & TO & 292.5 & 20 & TO & 251.4 & \textbf{21} & TO & 293.5 \\
+bcspwr01 & \textbf{17} & 2.09 & 43.6 & \textbf{17} & \underline{1.54} & 132.3 & 16 & TO & 273.7 & 16 & TO & 187.4 & \textbf{17} & 30.11 & 168.5 \\
+bcspwr02 & \textbf{21} & \underline{3.62} & 41.9 & \textbf{21} & 16.56 & 133.3 & 19 & TO & 345.3 & \textbf{21} & TO & 166.1 & \textbf{21} & 27.41 & 158.3 \\
+bcspwr03 & \textbf{39} & 3.83 & 129.1 & \textbf{39} & \underline{1.75} & 144.9 & 9 & TO & 443.7 & 32 & TO & 415.7 & 33 & TO & 238.2 \\
+bcsstk01 & \textbf{9} & \underline{0.72} & 40.4 & \textbf{9} & 12.78 & 133.4 & 8 & TO & 261.3 & 8 & TO & 232.2 & \textbf{9} & 7.60 & 148.6 \\
+bcsstk06 & \textbf{32} & TO & 5782.6 & 29 & TO & 214.8 & 1 & TO & 991.0 & 1 & TO & 867.7 & 24 & TO & 247.8 \\
+bcsstk07 & \textbf{32} & TO & 5841.3 & 29 & TO & 215.5 & 1 & TO & 969.8 & 1 & TO & 867.8 & 26 & TO & 259.0 \\
+can\_\_445 & \textbf{77} & TO & 7113.2 & \textbf{77} & TO & 196.5 & 1 & TO & 1059.6 & 1 & TO & 914.0 & 64 & TO & 356.6 \\
+can\_\_715 & 97 & MO & 24576.0 & \textbf{116} & TO & 428.1 & 1 & TO & 2299.4 & - & TO & 1965.6 & 41 & TO & 409.1 \\
+curtis54 & \textbf{13} & \underline{0.62} & 41.6 & \textbf{13} & 3.89 & 133.3 & 11 & TO & 293.8 & \textbf{13} & 573.96 & 112.2 & \textbf{13} & 3.68 & 149.5 \\
+dwt\_\_234 & 43 & TO & 376.2 & \textbf{51} & TO & 151.8 & 23 & TO & 559.2 & 33 & TO & 398.3 & 33 & TO & 281.1 \\
+dwt\_\_503 & 57 & TO & 9214.3 & \textbf{62} & TO & 247.1 & 1 & TO & 1319.7 & 1 & TO & 1079.4 & 45 & TO & 295.9 \\
+dwt\_\_592 & 101 & TO & 15064.2 & \textbf{102} & TO & 232.9 & 1 & TO & 1622.1 & 1 & TO & 1064.2 & 70 & TO & 318.7 \\
+ibm32 & \textbf{9} & \underline{0.77} & 34.6 & \textbf{9} & 2.88 & 131.8 & \textbf{9} & 311.98 & 156.1 & \textbf{9} & 723.06 & 291.3 & \textbf{9} & 2.96 & 140.4 \\
+impcol\_b & \textbf{8} & \underline{0.77} & 46.5 & \textbf{8} & 634.27 & 151.2 & 7 & TO & 250.0 & \textbf{8} & 1590.62 & 135.1 & \textbf{8} & 229.42 & 196.1 \\
+impcol\_d & 103 & TO & 5957.6 & \textbf{116} & TO & 236.9 & 2 & TO & 951.0 & - & TO & 832.2 & 85 & TO & 278.8 \\
+nos4 & 32 & TO & 290.9 & \textbf{34} & TO & 150.6 & 12 & TO & 403.8 & 24 & TO & 305.4 & 31 & TO & 292.5 \\
+nos6 & 241 & TO & 21102.5 & \textbf{275} & TO & 271.5 & 1 & TO & 2085.0 & - & TO & 1812.3 & 136 & TO & 414.4 \\
+pores\_1 & \textbf{6} & \underline{13.12} & 49.9 & \textbf{6} & TO & 171.7 & \textbf{6} & TO & 338.3 & \textbf{6} & 703.01 & 111.6 & \textbf{6} & 17.68 & 151.5 \\
+sherman4 & 193 & TO & 12880.1 & \textbf{225} & TO & 206.4 & 1 & TO & 1411.4 & 1 & TO & 958.0 & 103 & TO & 367.5 \\
+will57 & \textbf{13} & \underline{0.77} & 43.5 & \textbf{13} & 215.12 & 140.1 & 11 & TO & 294.4 & \textbf{13} & 431.21 & 143.6 & \textbf{13} & 7.57 & 152.0 \\
+\bottomrule
+\end{tabular}
+\end{strip}
