@@ -137,5 +137,62 @@ class KaggleNotebookTests(unittest.TestCase):
             self.assertIn("('662_bus.mtx.rnd', 'scamo', '1'), None, 30", output.getvalue())
 
 
+class MergeCheckpointTests(unittest.TestCase):
+    SETTINGS = dict(source_sha256="abc", time_limit=1800, memory_limit_mb=24576, runs=1,
+                    methods=["order", "gurobi"], python="3.13.18",
+                    packages={"python-sat": "1.9.dev15", "gurobipy": "13.0.3"})
+
+    def make_checkpoint(self, path, rows, settings=None, name="exp"):
+        with zipfile.ZipFile(path, "w") as archive:
+            archive.writestr(f"{name}/experiment.json", json.dumps(settings or self.SETTINGS))
+            archive.writestr(f"{name}/environment-{path.stem}.json", "{}")
+            lines = ["instance,method,run,best_k,time_s,memory_mb,status"]
+            for instance, method, status in rows:
+                lines.append(f"{instance},{method},1,5,1800.1,10,{status}")
+                archive.writestr(f"{name}/logs/results/{instance}.{method}.run1.log", status)
+            archive.writestr(f"{name}/results.csv", "\n".join(lines) + "\n")
+        return path
+
+    def merge(self, sources, output, **options):
+        from merge_checkpoints import merge
+        with redirect_stdout(io.StringIO()):
+            return merge(sources, output, ["a.rnd", "b.rnd"], **options)
+
+    def test_merges_disjoint_batches_with_logs(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            first = self.make_checkpoint(root / "c0.zip", [("a.rnd", "gurobi", "Timeout"),
+                                                            ("a.rnd", "order", "Optimal")])
+            second = self.make_checkpoint(root / "c1.zip", [("b.rnd", "order", "Timeout"),
+                                                             ("b.rnd", "gurobi", "Timeout")])
+            rows, missing = self.merge([first, second], root / "out")
+            self.assertEqual(missing, [])
+            with open(root / "out" / "results.csv", encoding="utf-8-sig") as stream:
+                lines = stream.read().splitlines()
+            self.assertEqual([line.split(",")[:2] for line in lines[1:]],
+                             [["a.rnd", "order"], ["a.rnd", "gurobi"], ["b.rnd", "order"], ["b.rnd", "gurobi"]])
+            self.assertEqual(len(list((root / "out" / "logs" / "results").iterdir())), 4)
+            self.assertEqual(len(list((root / "out").glob("environment-*.json"))), 2)
+
+    def test_rejects_duplicates_missing_runs_and_other_settings(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            full = [("a.rnd", "order", "Optimal"), ("a.rnd", "gurobi", "Error"),
+                    ("b.rnd", "order", "Timeout"), ("b.rnd", "gurobi", "Timeout")]
+            first = self.make_checkpoint(root / "c0.zip", full)
+            with self.assertRaisesRegex(ValueError, "Thiếu 2"):
+                self.merge([self.make_checkpoint(root / "half.zip", full[:2])], root / "o1")
+            rerun = self.make_checkpoint(root / "rerun.zip", [("a.rnd", "gurobi", "Timeout")],
+                                         dict(self.SETTINGS, methods=["gurobi"],
+                                              packages={"gurobipy": "13.0.3"}))
+            with self.assertRaisesRegex(ValueError, "có trong cả"):
+                self.merge([first, rerun], root / "o2")
+            rows, _ = self.merge([first, rerun], root / "o3", replace_errors=True)
+            self.assertEqual(rows[("a.rnd", "gurobi", 1)]["status"], "Timeout")
+            other = self.make_checkpoint(root / "other.zip", full, dict(self.SETTINGS, time_limit=300))
+            with self.assertRaisesRegex(ValueError, "experiment.json"):
+                self.merge([first, other], root / "o4")
+
+
 if __name__ == "__main__":
     unittest.main()
