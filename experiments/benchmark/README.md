@@ -5,6 +5,6 @@
 - `test_benchmark.py`: kiểm tra runner.
 - `kaggle/abp_kaggle.ipynb`: nguồn notebook Kaggle. Kiểm tra notebook và hash SCAMO bằng `python experiments/benchmark/kaggle/sync_notebook.py --check`. Để tạo file các cell cục bộ, dùng `--export`; file này được Git bỏ qua.
 - `kaggle/abp_kaggle_source.zip`: gói nguồn/dữ liệu Kaggle được giữ với cấu trúc `abp_source/benchmark/` như thí nghiệm đã chạy. Thư mục benchmark trong ZIP khác vị trí của runner local; khi cập nhật gói cho thí nghiệm mới phải đối chiếu hash và cấu hình checkpoint.
-- `visualize/`: các script vẽ hình và bảng cho báo cáo.
+- [`../visualize/`](../visualize/README.md): notebook và hình dựng từ CSV kết quả. Có thể chạy notebook riêng sau khi đã có kết quả benchmark.
 
-Khi tiếp tục một thí nghiệm, dùng checkpoint và cấu hình phù hợp với chính thí nghiệm đó. Cách chạy thí nghiệm 1800 giây theo 8 đợt và ghép kết quả bằng `kaggle/merge_checkpoints.py` được mô tả trong [hướng dẫn Kaggle](kaggle/README.md).
+Khi tiếp tục một thí nghiệm, dùng checkpoint và cấu hình phù hợp với chính thí nghiệm đó. 

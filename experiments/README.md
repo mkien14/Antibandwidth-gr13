@@ -1,7 +1,8 @@
 # Dữ liệu thực nghiệm
 
 - `results/kaggle/abp_kaggle_1800s_24g_all/`: thí nghiệm 1800 giây, 24 GiB với cả bảy phương pháp trên 24 đồ thị (168 lượt). Kết quả được ghép từ 8 đợt chạy song song trên Kaggle bằng `benchmark/kaggle/merge_checkpoints.py`; `merge-sources.json` ghi tên, SHA-256 và số dòng của từng checkpoint, `SHA256SUMS.txt` dùng để kiểm tra các file.
-- `benchmark/`: runner, notebook Kaggle, công cụ kiểm tra và trực quan hóa; xem README trong thư mục đó.
+- [`benchmark/`](benchmark/README.md): runner, notebook Kaggle và công cụ kiểm tra.
+- [`visualize/`](visualize/README.md): notebook đọc kết quả đã hợp nhất và xuất hình PDF, PNG vào `visualize/figures/`.
 
 ## Mã nguồn đã chạy
 

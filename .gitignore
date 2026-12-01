@@ -9,10 +9,10 @@ report/
 # Optional local copy of notebook cells
 experiments/benchmark/kaggle/cells_to_copy.txt
 
-# Local notes, benchmark logs, and exploratory notebook
+# Local notes and benchmark logs
 /docs/
 /experiments/benchmark/logs/
-/experiments/benchmark/visualize/thu.ipynb
+.ipynb_checkpoints/
 
 # Local solver license and generated log (never commit credentials or runtime logs)
 /gurobi.lic
