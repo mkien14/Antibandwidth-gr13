@@ -2,6 +2,7 @@ import itertools
 from pathlib import Path
 import sys
 import unittest
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
@@ -14,6 +15,7 @@ from order_encoding import (
     find_max_k,
     varmap,
 )
+from order_nonincremental_encoding import find_max_k as find_order_nonincremental
 
 
 def brute_force(edges, V):
@@ -37,10 +39,18 @@ class OrderEncodingTests(unittest.TestCase):
     def check_result(self, edges, V):
         result = find_max_k(edges, V)
         pairwise = find_pairwise(edges, V)
+        nonincremental = find_order_nonincremental(edges, V)
         expected = brute_force(edges, V)
 
         self.assertEqual(result["max_k"], expected)
         self.assertEqual(result["max_k"], pairwise["max_k"])
+        self.assertEqual(nonincremental["max_k"], expected)
+        self.assertEqual(sorted(nonincremental["labels"]), list(range(1, V + 1)))
+        self.assertEqual(
+            min(abs(nonincremental["labels"][u - 1] - nonincremental["labels"][v - 1])
+                for u, v in edges),
+            expected,
+        )
         self.assertEqual(sorted(result["labels"]), list(range(1, V + 1)))
         actual = min(
             abs(result["labels"][u - 1] - result["labels"][v - 1])
@@ -93,6 +103,13 @@ class OrderEncodingTests(unittest.TestCase):
                 for a, b in itertools.product(range(1, V + 1), repeat=2):
                     is_sat = solver.solve(assumptions=fix_labels([a, b], V))
                     self.assertEqual(is_sat, abs(a - b) >= k, (k, a, b))
+
+    def test_nonincremental_restarts_solver_with_only_current_window_clauses(self):
+        with patch("order_nonincremental_encoding.Solver", wraps=Solver) as solver:
+            result = find_order_nonincremental([(1, 2)], 5)
+        self.assertEqual(solver.call_count, 4)
+        self.assertEqual(result["max_k"], 4)
+        self.assertEqual(result["clauses"], 5 * 3 + 5 * 10 + 2)
 
     def test_single_vertex(self):
         result = find_max_k([], 1)

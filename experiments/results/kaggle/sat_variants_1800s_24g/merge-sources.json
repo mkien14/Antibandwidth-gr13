@@ -1,0 +1,52 @@
+[
+  {
+    "source": "checkpoint-sat-variants-batch-00.zip",
+    "sha256": "b1af8c591bc3ae9476663fcc1089262ec6507ebbbf50a08d1302d8a0e3df6edb",
+    "rows": 6
+  },
+  {
+    "source": "checkpoint-sat-variants-batch-01.zip",
+    "sha256": "cdace6db298d9a21214385535fa16231fc71446b32af7e03e793bd85463f2a60",
+    "rows": 6
+  },
+  {
+    "source": "checkpoint-sat-variants-batch-02.zip",
+    "sha256": "9df0147c801ab7739ea600d71d4efb0015b9dbaf3e4ccbce2f8e0fafa1908f3d",
+    "rows": 4
+  },
+  {
+    "source": "checkpoint-sat-variants-batch-03.zip",
+    "sha256": "95441884a148ac736450357a6b6c08a92370824377e4f453474616adee3a1052",
+    "rows": 4
+  },
+  {
+    "source": "checkpoint-sat-variants-batch-04.zip",
+    "sha256": "c8b707af796b424287990e48aadcb555fd49ce450912657fae0b3ee513607115",
+    "rows": 4
+  },
+  {
+    "source": "checkpoint-sat-variants-batch-05.zip",
+    "sha256": "5103034763e7387ab7422e9e18586f5e2b29803f94243a01ed76884811b3f718",
+    "rows": 6
+  },
+  {
+    "source": "checkpoint-sat-variants-batch-06.zip",
+    "sha256": "7a8d4fb21ab7505d26f3f5e0d2f733751545d725afde585c2d2abd58edbe9ee6",
+    "rows": 6
+  },
+  {
+    "source": "checkpoint-sat-variants-batch-07.zip",
+    "sha256": "216b8c118cf3e25743e03642b3e9d827c3ccc46014ab260f2d889bcb14238a72",
+    "rows": 4
+  },
+  {
+    "source": "checkpoint-sat-variants-batch-08.zip",
+    "sha256": "2c7cbe0cba56301f731dbb2177e6b79570e31f17ff056b25b665ee3e3393f609",
+    "rows": 4
+  },
+  {
+    "source": "checkpoint-sat-variants-batch-09.zip",
+    "sha256": "cab37a295711e0c72cd73f30e02c9cd3302a6549f98459c945b7089d2e814ade",
+    "rows": 4
+  }
+]
