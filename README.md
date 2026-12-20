@@ -5,6 +5,7 @@ Nghiên cứu bài toán Antibandwidth (ABP) với ba mã hóa SAT incremental v
 | Thư mục | Nội dung |
 | --- | --- |
 | `src/` | Các bộ giải Pairwise, Order, SCAMO SCL/NSC, CPLEX CP, CPLEX MIP, Gurobi, CP-SAT và đọc đồ thị. |
+| `third_party/AntiBandwidthSCL/` | Mã SCL tham chiếu của tác giả và chương trình xuất mệnh đề cho Glucose3. |
 | `data/hb/` | 24 đồ thị Harwell–Boeing dùng trong benchmark. |
 | `experiments/benchmark/` | Runner, kiểm tra, audit SCAMO và notebook Kaggle. |
 | `experiments/results/kaggle/` | Kết quả, checkpoint và metadata thực nghiệm. |

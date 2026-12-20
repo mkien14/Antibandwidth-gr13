@@ -32,3 +32,29 @@ Lượt không tối ưu gồm cả `Timeout` và `MemoryLimit`. Tổng thời g
 `time_s` của 21 lượt trong đợt, chưa tính khoảng 15 phút cài đặt. Đợt dài
 nhất vẫn dưới 12 giờ; một đợt tối đa có thể mất 21 × 1800 s = 10,5 giờ.
 
+## Order và SCL tham chiếu
+
+Nhập [notebook](sat_variants_kaggle.ipynb) và gắn Dataset chứa
+[ZIP nguồn](abp_sat_variants_source.zip). Chọn CPU, bật Internet và đặt
+`BATCH_INDEX` từ 0 đến 9. Tài khoản thứ nhất chạy đợt 0–4, tài khoản thứ hai
+chạy đợt 5–9. Chọn **Save Version → Save & Run All**.
+Thí nghiệm có 48 lượt, mỗi lượt tối đa 1.800 giây và 24 GiB.
+
+Để chạy tiếp, thêm Dataset chứa checkpoint của đúng đợt, đặt `RESTORE = True`
+và chạy lại notebook.
+
+Tải 10 checkpoint vào `experiments/results/kaggle/sat_variants_checkpoints/`
+và chạy từ thư mục gốc trong PowerShell.
+
+```powershell
+$folder = "experiments/results/kaggle/sat_variants_checkpoints"
+$checkpoints = @(Get-ChildItem -LiteralPath $folder -Filter "checkpoint-sat-variants-batch-*.zip" -File |
+    Sort-Object Name | Select-Object -ExpandProperty FullName)
+if ($checkpoints.Count -ne 10) { throw "Cần một checkpoint cho mỗi đợt từ 0 đến 9." }
+python experiments/benchmark/kaggle/merge_checkpoints.py @checkpoints --summary-only --output experiments/results/kaggle/sat_variants_1800s_24g
+```
+
+Chạy cell cuối của [notebook vẽ hình](../../visualize/abp_visualization.ipynb)
+sau khi ghép đủ 48 lượt. Để tạo lại ZIP và cập nhật checksum trong notebook,
+chạy `python experiments/benchmark/kaggle/pack_sat_variants.py`.
+

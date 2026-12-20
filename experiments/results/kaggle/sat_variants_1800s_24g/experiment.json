@@ -1,0 +1,16 @@
+{
+  "source_sha256": "1c431e2a2989578609d26dc8f65fedbec3f4a2dc1919e2d3436fcf8457532672",
+  "time_limit": 1800,
+  "memory_limit_mb": 24576,
+  "runs": 1,
+  "methods": [
+    "order_nonincremental",
+    "scamo_reference"
+  ],
+  "python": "3.13.18",
+  "packages": {
+    "python-sat": "1.9.dev15",
+    "psutil": "7.2.2"
+  },
+  "gxx": "13.3.0"
+}

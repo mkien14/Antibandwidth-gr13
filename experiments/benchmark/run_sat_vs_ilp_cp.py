@@ -33,8 +33,14 @@ def worker(method, graph_path, log_path):
                 elif method == "order":
                     from order_encoding import find_max_k
                     result = find_max_k(edges, n)
+                elif method == "order_nonincremental":
+                    from order_nonincremental_encoding import find_max_k
+                    result = find_max_k(edges, n)
                 elif method == "scamo":
                     from scamo_encoding import find_max_k
+                    result = find_max_k(edges, n)
+                elif method == "scamo_reference":
+                    from scamo_reference_encoding import find_max_k
                     result = find_max_k(edges, n)
                 elif method == "cplex_cp":
                     from cplexCP_encoding import solve_abp_cplex_cp

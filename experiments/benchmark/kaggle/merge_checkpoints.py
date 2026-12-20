@@ -10,7 +10,8 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[3]
 FIELDS = ["instance", "method", "run", "best_k", "time_s", "memory_mb", "status"]
-METHOD_ORDER = ["pairwise", "order", "scamo", "cplex_cp", "cplex_mip", "gurobi", "cp_sat"]
+METHOD_ORDER = ["pairwise", "order", "scamo", "cplex_cp", "cplex_mip", "gurobi", "cp_sat",
+                "order_nonincremental", "scamo_reference"]
 
 
 def unpack(source, folder):
@@ -43,7 +44,7 @@ def shared_settings(settings):
     return {key: value for key, value in settings.items() if key not in ("methods", "packages")}
 
 
-def merge(sources, output, instances, allow_incomplete=False, replace_errors=False):
+def merge(sources, output, instances, allow_incomplete=False, replace_errors=False, copy_logs=True):
     output = Path(output)
     if output.exists() and any(output.iterdir()):
         raise ValueError(f"{output} đã có dữ liệu, chọn thư mục mới")
@@ -98,16 +99,17 @@ def merge(sources, output, instances, allow_incomplete=False, replace_errors=Fal
         merged = dict(reference, methods=methods, packages=packages)
         (output / "experiment.json").write_text(json.dumps(merged, indent=2), encoding="utf-8")
 
-        logs = output / "logs" / "results"
-        logs.mkdir(parents=True)
-        for key in keys:
-            instance, method, run = key
-            name = f"{instance}.{method}.run{run}.log"
-            log = origin[key][1] / "logs" / "results" / name
-            if log.is_file():
-                shutil.copy2(log, logs / name)
-            else:
-                print(f"Thiếu log: {name}", file=sys.stderr)
+        if copy_logs:
+            logs = output / "logs" / "results"
+            logs.mkdir(parents=True)
+            for key in keys:
+                instance, method, run = key
+                name = f"{instance}.{method}.run{run}.log"
+                log = origin[key][1] / "logs" / "results" / name
+                if log.is_file():
+                    shutil.copy2(log, logs / name)
+                else:
+                    print(f"Thiếu log: {name}", file=sys.stderr)
 
         sources_info = []
         for source, directory in experiments:
@@ -148,12 +150,14 @@ def main():
     parser.add_argument("--allow-incomplete", action="store_true", help="vẫn ghi khi còn thiếu lượt")
     parser.add_argument("--replace-errors", action="store_true",
                         help="lượt trùng: giữ bản không phải Error (khi chạy lại riêng các lượt lỗi)")
+    parser.add_argument("--summary-only", action="store_true", help="giữ log thô trong các checkpoint")
     args = parser.parse_args()
     for stream in (sys.stdout, sys.stderr):
         stream.reconfigure(encoding="utf-8")
     instances = sorted(path.name for path in (ROOT / "data" / "hb").glob("*.rnd"))
     try:
-        merge(args.sources, args.output, instances, args.allow_incomplete, args.replace_errors)
+        merge(args.sources, args.output, instances, args.allow_incomplete, args.replace_errors,
+              copy_logs=not args.summary_only)
     except ValueError as error:
         raise SystemExit(f"Lỗi: {error}")
 
